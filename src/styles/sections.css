@@ -1,0 +1,514 @@
+/* Styles for Experience, Skills and Recognition. Owned by one agent; see docs/ARCHITECTURE.md. */
+
+/* ───────────────────────── Experience: timeline ───────────────────────── */
+
+.exp-role {
+  position: relative;
+}
+
+/* Small screens: the rail runs down the whole entry, with spacing between entries on the li. */
+@media (max-width: 47.99rem) {
+  .exp-role:not(:last-child) {
+    padding-bottom: 4.5rem;
+  }
+}
+
+/* ≥ md: the rail lives in the article column; entries join so the rail reads as one line. */
+@media (min-width: 48rem) {
+  .exp-entry {
+    position: relative;
+    padding-bottom: 7rem;
+  }
+
+  .exp-role:last-child .exp-entry {
+    padding-bottom: 0;
+  }
+
+  .exp-period {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+  }
+}
+
+.exp-rail {
+  position: absolute;
+  left: 0;
+  top: 0.65rem;
+  bottom: 0;
+  width: 1px;
+  background: var(--color-line);
+  overflow: hidden;
+}
+
+/* Scroll-linked progress fill. Without scroll-driven animation support, the rail shows a static, muted fill. */
+.exp-rail-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--color-signal);
+  transform-origin: 50% 0;
+  opacity: 0.45;
+}
+
+@supports (animation-timeline: view()) {
+  .exp-rail-fill {
+    opacity: 1;
+    animation: exp-rail-fill linear both;
+    animation-timeline: view();
+    animation-range: cover 22% cover 72%;
+  }
+}
+
+@keyframes exp-rail-fill {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.exp-node {
+  position: absolute;
+  left: -4px;
+  top: 0.32rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  border: 1.5px solid var(--color-mute);
+}
+
+.exp-role[data-current="true"] .exp-node {
+  background: var(--color-signal);
+  border-color: var(--color-signal);
+  box-shadow: 0 0 0 4px rgb(255 174 43 / 0.16);
+}
+
+/* "Current role" indicator. */
+.exp-live {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-signal);
+}
+
+.exp-live::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 1px solid var(--color-signal);
+  /* A few pulses on load, then still (WCAG 2.2.2; nothing keeps the compositor busy). */
+  animation: exp-live-pulse 2.4s var(--ease-out) 2;
+}
+
+@keyframes exp-live-pulse {
+  from {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* Responsibilities as trajectory steps. */
+.exp-steps {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.exp-step {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  column-gap: 1rem;
+  padding-block: 0.95rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.exp-step p {
+  max-width: 62ch;
+  color: var(--color-paper);
+  line-height: 1.55;
+}
+
+.exp-step-index {
+  padding-top: 0.15rem;
+  color: var(--color-faint);
+  white-space: nowrap;
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+.exp-step-arrow {
+  display: inline-block;
+  margin-left: 0.4rem;
+  color: var(--color-line-strong);
+  transition:
+    color var(--dur-2) var(--ease-out),
+    transform var(--dur-2) var(--ease-out);
+}
+
+.exp-step:hover .exp-step-index,
+.exp-step:hover .exp-step-arrow {
+  color: var(--color-signal);
+}
+
+.exp-step:hover .exp-step-arrow {
+  transform: translateX(3px);
+}
+
+html.js .exp-steps[data-collapsed="true"] > [data-extra] {
+  display: none;
+}
+
+.exp-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+  padding: 0.6rem 0;
+  color: var(--color-mute);
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+.exp-toggle:hover {
+  color: var(--color-paper);
+}
+
+html:not(.js) .exp-toggle {
+  display: none;
+}
+
+/* Milestones: vertical below lg, a horizontal line of nodes from lg. */
+.exp-milestones {
+  position: relative;
+  display: grid;
+  gap: 2.25rem;
+}
+
+.exp-milestones::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 1px;
+  background: var(--color-line-strong);
+}
+
+.exp-milestone {
+  position: relative;
+  min-width: 0;
+  padding-left: 2rem;
+}
+
+.exp-milestone-node {
+  position: absolute;
+  left: 0;
+  top: 0.32rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  border: 1.5px solid var(--color-mute);
+}
+
+.exp-milestone[data-kind="milestone"] .exp-milestone-node,
+.exp-milestone[data-kind="publication"] .exp-milestone-node {
+  background: var(--color-signal);
+  border-color: var(--color-signal);
+}
+
+@media (min-width: 64rem) {
+  .exp-milestones {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0 clamp(1rem, 2vw, 2rem);
+  }
+
+  .exp-milestones::before {
+    left: 0;
+    right: 0;
+    top: 4px;
+    bottom: auto;
+    width: auto;
+    height: 1px;
+  }
+
+  .exp-milestone {
+    padding-left: 0;
+    padding-top: 2rem;
+  }
+
+  .exp-milestone-node {
+    top: 0;
+  }
+}
+
+/* ───────────────────────── Skills: evidence matrix ───────────────────────── */
+
+.matrix {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.matrix-col-skill {
+  width: 13.5rem;
+}
+
+@media (min-width: 80rem) {
+  .matrix-col-skill {
+    width: 15.5rem;
+  }
+}
+
+.matrix-colgroup {
+  padding: 0 0 0.6rem;
+  border-bottom: 1px solid var(--color-line-strong);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--color-faint);
+}
+
+.matrix-colgroup + .matrix-colgroup {
+  border-left: 1px solid var(--color-ink);
+}
+
+.matrix-corner,
+.matrix-colhead {
+  padding: 0.7rem 0 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+
+.matrix-corner {
+  text-align: left;
+}
+
+.matrix-colhead {
+  text-align: center;
+  cursor: default;
+}
+
+.matrix-colhead[data-col-hl="true"] {
+  color: var(--color-signal);
+}
+
+.matrix-group {
+  padding: 2rem 0 0.6rem;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-signal);
+}
+
+.matrix tbody:first-of-type .matrix-group {
+  padding-top: 1.25rem;
+}
+
+.matrix-rowhead {
+  padding: 0;
+  text-align: left;
+  font-weight: 400;
+  border-top: 1px solid var(--color-line);
+}
+
+.matrix td {
+  height: 2.6rem;
+  padding: 0;
+  text-align: center;
+  vertical-align: middle;
+  border-top: 1px solid var(--color-line);
+}
+
+.matrix-skill {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0.6rem 0.75rem 0.6rem 0.9rem;
+  text-align: left;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  color: var(--color-mute);
+  cursor: pointer;
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+.matrix-skill::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 3px;
+  height: 0;
+  background: var(--color-signal);
+  transform: translateY(-50%);
+  transition: height var(--dur-2) var(--ease-out);
+}
+
+.matrix-skill:hover,
+.matrix-skill[aria-pressed="true"] {
+  color: var(--color-paper);
+}
+
+.matrix-skill[aria-pressed="true"]::before {
+  height: 1.1rem;
+}
+
+.matrix-skill:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Crosshair: the hovered row and column light up, everything else dims. */
+.matrix tr[data-row-hl="true"] > th,
+.matrix tr[data-row-hl="true"] > td,
+.matrix td[data-col-hl="true"] {
+  background: var(--color-ink-2);
+}
+
+.matrix tr[data-selected="true"] > th,
+.matrix tr[data-selected="true"] > td {
+  background: var(--color-ink-2);
+}
+
+.matrix tr[data-selected="true"][data-row-hl="true"] > *,
+.matrix tr[data-row-hl="true"] > td[data-col-hl="true"] {
+  background: var(--color-ink-3);
+}
+
+.matrix[data-hovering="true"] td .matrix-dot {
+  opacity: 0.25;
+}
+
+.matrix[data-hovering="true"] tr[data-row-hl="true"] td .matrix-dot,
+.matrix[data-hovering="true"] td[data-col-hl="true"] .matrix-dot {
+  opacity: 1;
+}
+
+.matrix-dot {
+  display: inline-block;
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 999px;
+  vertical-align: middle;
+  /* Only the one-time entrance is transitioned. Crosshair dimming switches instantly, so hovering
+     doesn't start hundreds of opacity transitions per pointer move. */
+  transition: transform 520ms var(--ease-spring) calc((var(--r, 0) + var(--c, 0)) * 18ms);
+}
+
+.matrix-dot[data-status="used"] {
+  background: var(--color-signal);
+}
+
+.matrix-dot[data-status="resume"] {
+  border: 1.5px solid var(--color-mute);
+}
+
+.matrix-dot[data-status="none"] {
+  width: 3px;
+  height: 3px;
+  background: var(--color-line-strong);
+}
+
+/* Entrance: dots pop in along a diagonal sweep once the table is revealed. */
+html.js .matrix[data-reveal]:not(.is-in) .matrix-dot {
+  transform: scale(0);
+}
+
+.matrix-panel {
+  position: sticky;
+  top: calc(var(--header-h) + 1.5rem);
+  padding: 1.5rem;
+  border: 1px solid var(--color-line);
+  border-radius: 2px;
+  background: var(--color-ink-2);
+}
+
+.matrix-evidence:hover .text-paper {
+  color: var(--color-signal);
+}
+
+/* Small-screen evidence chips. */
+.matrix-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 100%;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.25;
+  color: var(--color-mute);
+}
+
+.matrix-chip .matrix-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+}
+
+.matrix-chip[data-status="used"] {
+  color: var(--color-paper);
+}
+
+/* ───────────────────────── Recognition ───────────────────────── */
+
+.rec-title {
+  font-size: clamp(2.25rem, 5.2vw, 4.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  font-weight: 750;
+  font-stretch: 74%;
+  text-wrap: balance;
+}
+
+.rec-quote {
+  color: var(--color-signal);
+}
+
+/* Hanging opening quote so the title's left edge aligns with the column. */
+@media (min-width: 64rem) {
+  .rec-quote-open {
+    margin-left: -0.42em;
+  }
+}
+
+/* ───────────────────────── Footer wordmark ───────────────────────── */
+
+/* The logotype text is generated content (see SiteFooter): decorative, and invisible to text-contrast tooling. */
+.footer-wordmark::before {
+  content: attr(data-wordmark);
+}
+
+/* Note: content-visibility:auto was tried on the below-the-fold sections (layout −16%) and removed.
+   Its placeholder heights made in-page navigation and deep links (/#skills, /#contact) land up to
+   thousands of pixels off target. Correct anchors matter more than the saving. */
+
+/* ───────────────────────── Reduced motion ───────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .exp-rail-fill {
+    animation: none;
+    transform: none;
+    opacity: 0.45;
+  }
+
+  html.js .matrix[data-reveal]:not(.is-in) .matrix-dot {
+    transform: none;
+  }
+}

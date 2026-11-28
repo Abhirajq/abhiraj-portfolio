@@ -1,0 +1,103 @@
+/* Styles for the contact section, contact form and 404 page. Owned by the contact agent. */
+
+/* Large two-width heading: "Let's" condensed, "talk" expanded. */
+/* Sized so the single line fits its column (full width on phones, 9 of 12 columns from md). */
+.contact-title {
+  font-size: clamp(3rem, 14.5vw, 9rem);
+  line-height: 0.86;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+  font-stretch: 64%;
+  white-space: nowrap;
+}
+
+@media (min-width: 48rem) {
+  .contact-title {
+    font-size: clamp(3rem, 10vw, 10.5rem);
+  }
+}
+
+.contact-title-wide {
+  font-stretch: 118%;
+  letter-spacing: -0.045em;
+  transition: font-stretch var(--dur-3) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .contact-title:hover .contact-title-wide {
+    font-stretch: 125%;
+  }
+}
+
+/* Underlined, instrument-style fields. */
+.contact-input {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  /* faint (5.2:1): the underline is the field's only boundary, so it needs ≥ 3:1 (WCAG 1.4.11). */
+  border-bottom: 1px solid var(--color-faint);
+  border-radius: 0;
+  padding: 0.5rem 0 0.75rem;
+  color: var(--color-paper);
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  line-height: 1.4;
+  transition:
+    border-color var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out);
+}
+
+.contact-input:hover {
+  border-bottom-color: var(--color-paper);
+}
+
+.contact-input:focus-visible {
+  outline: none;
+  border-bottom-color: var(--color-signal);
+  box-shadow: 0 1px 0 0 var(--color-signal);
+}
+
+.contact-textarea {
+  resize: vertical;
+  min-height: 9rem;
+}
+
+.contact-field[data-invalid="true"] .contact-input {
+  border-bottom-color: var(--color-fail);
+}
+
+.contact-field[data-invalid="true"] .contact-input:focus-visible {
+  box-shadow: 0 1px 0 0 var(--color-fail);
+}
+
+/* Autofill keeps the dark surface. */
+.contact-input:-webkit-autofill {
+  -webkit-text-fill-color: var(--color-paper);
+  box-shadow: 0 0 0 1000px var(--color-ink) inset;
+  caret-color: var(--color-paper);
+}
+
+.contact-form button[disabled] {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+/* Honeypot: removed from layout and the accessibility tree, still present in the DOM for bots. */
+.contact-hp {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact-success {
+  background: var(--color-ink-2);
+  animation: fade-in var(--dur-3) var(--ease-out) both;
+}
+
+/* 404 readout */
+.notfound-readout {
+  border-left: 1px solid var(--color-line-strong);
+}

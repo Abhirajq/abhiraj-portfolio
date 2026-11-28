@@ -1,0 +1,452 @@
+/* Styles for hero + about. Owned by the Hero/About agent; see docs/ARCHITECTURE.md. */
+
+/* ───────────────────────── Hero ───────────────────────── */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding-top: var(--header-h);
+  overflow: clip;
+}
+
+.hero-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(2.5rem, 7vh, 5.5rem) clamp(2rem, 5vh, 4rem);
+}
+
+.hero-heading {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.25rem, 3.2vh, 2.25rem);
+}
+
+/* Explicit delay (beats the generic .enter-fade stagger): the kicker fades in just ahead of the headline. */
+.hero-heading > .hero-kicker {
+  animation-delay: 140ms;
+}
+
+.hero-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.75rem;
+  row-gap: 0.25rem;
+  color: var(--color-mute);
+}
+
+.hero-kicker-rule {
+  display: inline-block;
+  width: 2.5rem;
+  height: 1px;
+  background: var(--color-line-strong);
+}
+
+.hero-title {
+  display: block;
+  font-size: clamp(2.75rem, 12.5vw, 10.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  font-stretch: 66%;
+  color: var(--color-paper);
+}
+
+@media (max-width: 47.99rem) {
+  .hero-title {
+    font-size: clamp(2.75rem, 15.5vw, 5rem);
+  }
+}
+
+/* Padding enlarges the clip box so ascenders survive tight leading (incl. Safari, no overflow-clip-margin). */
+.hero-title .line {
+  padding-block: 0.1em 0.05em;
+  margin-block: -0.1em -0.05em;
+}
+
+.hero-title .line > span {
+  animation-name: hero-rise;
+  animation-duration: 900ms;
+}
+
+/* The signature moment: "verified." rises condensed, then opens to the expanded width.
+   Readable once the rise ends (~0.9 s); fully open by ~1.6 s. */
+.hero-title .hero-accent > span {
+  font-stretch: 120%;
+  letter-spacing: -0.035em;
+  color: var(--color-signal);
+  animation-name: hero-rise-open;
+  animation-duration: 1300ms;
+}
+
+@keyframes hero-rise {
+  from {
+    transform: translate3d(0, 125%, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes hero-rise-open {
+  0% {
+    transform: translate3d(0, 125%, 0);
+    font-stretch: 66%;
+  }
+  42% {
+    transform: none;
+    font-stretch: 66%;
+  }
+  100% {
+    transform: none;
+    font-stretch: 120%;
+  }
+}
+
+.hero-intro {
+  margin-top: clamp(2rem, 5vh, 3.25rem);
+  max-width: 37rem;
+}
+
+.hero-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-bottom: clamp(1.25rem, 3vh, 2rem);
+}
+
+.hero-readout {
+  display: grid;
+  border-top: 1px solid var(--color-line);
+}
+
+.hero-readout-item {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 0.6rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+@media (min-width: 48rem) {
+  .hero-readout {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hero-readout-item {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+    padding: 0.85rem 1.25rem 0 0;
+    border-bottom: 0;
+  }
+
+  .hero-readout-item + .hero-readout-item {
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--color-line);
+  }
+}
+
+@media (min-width: 64rem) {
+  .hero-foot {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 3rem;
+  }
+
+  .hero-readout {
+    flex: 1;
+    max-width: 52rem;
+  }
+}
+
+/* ───────────────────────── Trajectory field ───────────────────────── */
+
+/*
+ * Below 64rem the canvas is an in-flow figure band between the hero copy and the readout, so it
+ * never sits behind text (WCAG 1.4.3). From 64rem it becomes a background layer, positioned
+ * against .hero (the nearest positioned ancestor) and painted behind the content.
+ */
+.trajectory-layer {
+  position: relative;
+  order: -2;
+  height: clamp(10rem, 34vw, 15rem);
+  margin-inline: calc(var(--gutter) * -1);
+  pointer-events: none;
+  opacity: 0.9;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* On small screens the simulation caption and controls follow the band directly. */
+.hero-foot > .trajectory-panel {
+  order: -1;
+}
+
+@media (min-width: 64rem) {
+  .hero-foot > .trajectory-panel {
+    order: 0;
+  }
+
+  .trajectory-layer {
+    position: absolute;
+    z-index: -1;
+    order: 0;
+    height: auto;
+    margin-inline: 0;
+    inset: var(--header-h) 0 0 34%;
+    opacity: 1;
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, #000 24%), linear-gradient(to bottom, #000 58%, transparent 86%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent 0%, #000 24%), linear-gradient(to bottom, #000 58%, transparent 86%);
+    mask-composite: intersect;
+  }
+}
+
+.trajectory-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.trajectory-tip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  width: max-content;
+  max-width: 17.5rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 0.5rem;
+  background: rgb(18 18 16 / 0.95);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.6;
+  color: var(--color-paper);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-1) var(--ease-out);
+}
+
+.trajectory-tip[data-show="true"] {
+  opacity: 1;
+}
+
+.trajectory-tip-head {
+  margin-bottom: 0.35rem;
+  color: var(--color-faint);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.trajectory-tip ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.trajectory-tip li {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--color-mute);
+}
+
+.trajectory-tip .is-pass {
+  margin-top: 0.35rem;
+  color: var(--color-pass);
+}
+
+.trajectory-tip .is-fail {
+  margin-top: 0.35rem;
+  color: var(--color-fail);
+}
+
+.trajectory-tip .is-run {
+  margin-top: 0.35rem;
+  color: var(--color-faint);
+}
+
+.trajectory-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+@media (min-width: 64rem) {
+  .trajectory-panel {
+    align-items: flex-end;
+    text-align: right;
+    flex-shrink: 0;
+  }
+}
+
+.trajectory-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+@media (min-width: 64rem) {
+  .trajectory-controls {
+    justify-content: flex-end;
+  }
+}
+
+.trajectory-pause[aria-pressed="true"] {
+  border-color: var(--color-signal);
+  color: var(--color-signal);
+}
+
+.trajectory-rerun {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  padding: 0.4rem 0.95rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+  color: var(--color-paper);
+  transition:
+    border-color var(--dur-2) var(--ease-out),
+    color var(--dur-2) var(--ease-out);
+}
+
+.trajectory-rerun:hover {
+  border-color: var(--color-signal);
+  color: var(--color-signal);
+}
+
+.trajectory-rerun:not(.trajectory-pause):hover span {
+  display: inline-block;
+  transform: rotate(-180deg);
+  transition: transform 500ms var(--ease-out);
+}
+
+/* ───────────────────────── About ───────────────────────── */
+
+.about-statement {
+  font-size: clamp(1.75rem, 3.4vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  font-weight: 650;
+  font-stretch: 82%;
+  max-width: 18ch;
+}
+
+.about-principles {
+  list-style: none;
+  border-top: 1px solid var(--color-line);
+}
+
+.about-principle {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  column-gap: 1rem;
+  row-gap: 0.75rem;
+  padding-block: clamp(1.5rem, 3vw, 2.25rem);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.about-principle-index {
+  grid-row: span 2;
+  padding-top: 0.45em;
+  color: var(--color-signal);
+}
+
+.about-principle-title {
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+  font-stretch: 78%;
+  transition: font-stretch var(--dur-3) var(--ease-out);
+}
+
+.about-principle:hover .about-principle-title {
+  font-stretch: 96%;
+}
+
+.about-principle-body {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 60ch;
+}
+
+.about-principle-src {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--color-faint);
+}
+
+@media (min-width: 64rem) {
+  .about-principle {
+    grid-template-columns: 4rem minmax(0, 0.95fr) minmax(0, 1fr);
+    column-gap: 2rem;
+    align-items: baseline;
+  }
+
+  .about-principle-index {
+    grid-row: auto;
+    padding-top: 0;
+  }
+}
+
+.about-strengths {
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+  background: var(--color-line);
+  border: 1px solid var(--color-line);
+}
+
+@media (min-width: 40rem) {
+  .about-strengths {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 80rem) {
+  .about-strengths {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.about-strength {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: clamp(1.25rem, 2vw, 1.75rem);
+  background: var(--color-ink);
+  transition: background-color var(--dur-2) var(--ease-out);
+}
+
+.about-strength:hover {
+  background: var(--color-ink-2);
+}
+
+.about-strength-title {
+  font-size: 1.25rem;
+  line-height: 1.15;
+  font-weight: 650;
+  font-stretch: 85%;
+}

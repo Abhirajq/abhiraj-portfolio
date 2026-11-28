@@ -1,0 +1,604 @@
+/* Visual objects: task anatomy, project emblems, publication seal, signal scope, measuring tape.
+   Motion is scroll-driven or interaction-driven (nothing loops while idle). Without scroll-timeline
+   support, and under reduced motion, every object shows its finished state. */
+
+/* ───────────────────────── Task anatomy (About) ───────────────────────── */
+
+.anatomy {
+  margin: 0;
+  view-timeline: --anatomy block;
+}
+
+.anatomy-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.anatomy-face-top {
+  fill: var(--color-ink-3);
+  stroke: var(--color-line-strong);
+  stroke-width: 1;
+}
+
+.anatomy-face-left {
+  fill: #151513;
+  stroke: var(--color-line-strong);
+  stroke-width: 1;
+}
+
+.anatomy-face-right {
+  fill: #0f0f0d;
+  stroke: var(--color-line-strong);
+  stroke-width: 1;
+}
+
+.anatomy-face-accent {
+  stroke: var(--color-signal);
+  stroke-opacity: 0.6;
+}
+
+.anatomy-containers .anatomy-face-top {
+  fill: #25251f;
+}
+
+.anatomy-pass {
+  fill: none;
+  stroke: var(--color-signal);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.anatomy-fail {
+  fill: none;
+  stroke: var(--color-faint);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 4;
+}
+
+.anatomy-fail-x {
+  stroke: var(--color-fail);
+  stroke-width: 1.5;
+}
+
+.anatomy-dot {
+  fill: var(--color-paper);
+}
+
+.anatomy-head {
+  fill: var(--color-signal);
+}
+
+.anatomy-ring {
+  fill: none;
+  stroke: var(--color-signal);
+  stroke-opacity: 0.4;
+  stroke-dasharray: 2 5;
+}
+
+.anatomy-check {
+  fill: none;
+  stroke: var(--color-signal);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.anatomy-leader {
+  stroke: var(--color-line-strong);
+  stroke-width: 1;
+}
+
+.anatomy-label-name {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  fill: var(--color-paper);
+}
+
+.anatomy-label-index {
+  fill: var(--color-signal);
+}
+
+.anatomy-label-note {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  fill: var(--color-mute);
+}
+
+/* At phone widths the notes would render at ~7px; show only the layer names, larger. */
+@media (max-width: 40rem) {
+  .anatomy-label-note {
+    display: none;
+  }
+
+  .anatomy-label-name {
+    font-size: 19px;
+  }
+}
+
+.anatomy-caption {
+  margin-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+
+/* Finished (exploded) state by default. */
+.anatomy-layer {
+  transform: translateY(var(--lift));
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .anatomy-layer {
+      animation: anatomy-explode linear both;
+      animation-timeline: --anatomy;
+      animation-range: entry 25% cover 50%;
+    }
+
+    .anatomy-label {
+      animation: anatomy-fade linear both;
+      animation-timeline: --anatomy;
+      animation-range: cover 30% cover 50%;
+    }
+
+    .anatomy-pass {
+      stroke-dasharray: 1;
+      animation: anatomy-draw linear both;
+      animation-timeline: --anatomy;
+      animation-range: cover 30% cover 55%;
+    }
+  }
+}
+
+@keyframes anatomy-explode {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(var(--lift));
+  }
+}
+
+@keyframes anatomy-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes anatomy-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ───────────────────────── Project emblem (case studies) ───────────────────────── */
+
+.emblem {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  view-timeline: --emblem block;
+}
+
+.emblem-ring {
+  fill: none;
+  stroke: var(--color-line);
+}
+
+.emblem-tick {
+  stroke: var(--color-line-strong);
+  stroke-width: 1;
+}
+
+.emblem-tick-major {
+  stroke: var(--color-faint);
+  stroke-width: 1.25;
+}
+
+.emblem-arc {
+  fill: none;
+  stroke: var(--color-signal);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.emblem-orbit {
+  fill: none;
+  stroke: var(--color-line);
+  stroke-dasharray: 2 6;
+}
+
+.emblem-chord {
+  stroke: var(--color-line-strong);
+  stroke-width: 1;
+  stroke-dasharray: 4 5;
+}
+
+.emblem-path {
+  fill: none;
+  stroke: var(--color-paper);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.emblem-node {
+  fill: var(--color-ink);
+  stroke: var(--color-paper);
+  stroke-width: 1.5;
+}
+
+.emblem-index,
+.emblem-caption {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  fill: var(--color-faint);
+}
+
+.emblem-caption {
+  letter-spacing: 0.14em;
+}
+
+.emblem-pass {
+  fill: var(--color-signal);
+}
+
+.emblem-pass-ring {
+  fill: none;
+  stroke: var(--color-signal);
+  stroke-opacity: 0.45;
+}
+
+.emblem-cross {
+  stroke: var(--color-faint);
+}
+
+.emblem-ticks {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The pipeline draws itself once when the page loads. */
+  .emblem-path {
+    stroke-dasharray: 1;
+    animation: anatomy-draw 1.6s var(--ease-out) 0.35s both;
+  }
+
+  @supports (animation-timeline: view()) {
+    .emblem-ticks {
+      animation: emblem-turn linear both;
+      animation-timeline: --emblem;
+      animation-range: cover;
+    }
+  }
+}
+
+@keyframes emblem-turn {
+  from {
+    transform: rotate(-30deg);
+  }
+  to {
+    transform: rotate(45deg);
+  }
+}
+
+/* Placement: a large backdrop object on the case-study hero, and beside the next-case link. */
+.case-hero {
+  position: relative;
+  isolation: isolate;
+  /* The emblem bleeds past the right edge by design; clip it so the page never scrolls sideways. */
+  overflow-x: clip;
+}
+
+.case-emblem {
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--header-h) + 0.25rem);
+  right: -10vw;
+  width: 38vw;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+@media (min-width: 48rem) {
+  .case-emblem {
+    top: calc(var(--header-h) + 1.5rem);
+    right: max(-2vw, -2rem);
+    width: min(40vw, 30rem);
+    opacity: 1;
+  }
+}
+
+.next-case-body {
+  isolation: isolate;
+}
+
+.next-case-emblem {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: var(--gutter);
+  width: min(40vw, 20rem);
+  translate: 0 -50%;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+@media (min-width: 48rem) {
+  .next-case-emblem {
+    right: calc(var(--gutter) + 7rem);
+    opacity: 0.8;
+  }
+}
+
+/* ───────────────────────── Publication seal (Recognition) ───────────────────────── */
+
+.seal {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  view-timeline: --seal block;
+}
+
+.seal-outer {
+  fill: none;
+  stroke: var(--color-line-strong);
+}
+
+.seal-inner {
+  fill: var(--color-ink-2);
+  stroke: var(--color-line);
+}
+
+.seal-text {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  fill: var(--color-mute);
+}
+
+.seal-check {
+  fill: none;
+  stroke: var(--color-signal);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.seal-text-ring {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .seal-text-ring {
+      animation: seal-turn linear both;
+      animation-timeline: --seal;
+      animation-range: cover;
+    }
+  }
+}
+
+@keyframes seal-turn {
+  from {
+    transform: rotate(-90deg);
+  }
+  to {
+    transform: rotate(90deg);
+  }
+}
+
+.rec-lead {
+  position: relative;
+}
+
+.rec-seal {
+  width: 7.5rem;
+  margin-top: 2rem;
+  margin-left: auto;
+}
+
+@media (min-width: 64rem) {
+  .rec-seal {
+    position: absolute;
+    top: -1rem;
+    right: 0;
+    width: clamp(8rem, 11vw, 10rem);
+    margin: 0;
+  }
+
+  .rec-lead .rec-title {
+    padding-right: clamp(8.5rem, 12vw, 11rem);
+  }
+}
+
+/* ───────────────────────── Signal scope (Contact) ───────────────────────── */
+
+.scope {
+  margin-top: 2.5rem;
+}
+
+.scope-svg {
+  display: block;
+  width: 100%;
+  height: clamp(6.5rem, 12vw, 9.5rem);
+}
+
+.scope-frame {
+  fill: var(--color-ink-2);
+  stroke: var(--color-line);
+  vector-effect: non-scaling-stroke;
+}
+
+.scope-grid {
+  stroke: var(--color-line);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.scope-axis {
+  stroke: var(--color-line-strong);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.scope-trace {
+  fill: none;
+  stroke: var(--color-signal);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.scope-glow {
+  fill: none;
+  stroke: var(--color-signal);
+  stroke-opacity: 0.16;
+  stroke-width: 9;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.scope-readout {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+
+.scope-led {
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--color-line-strong);
+  vertical-align: 0.05em;
+  transition: background-color var(--dur-2) var(--ease-out);
+}
+
+.scope[data-active="true"] .scope-led {
+  background: var(--color-pass);
+}
+
+@media (min-width: 64rem) {
+  .contact-heading-block {
+    position: relative;
+  }
+
+  .contact-scope {
+    position: absolute;
+    top: 0.75rem;
+    right: 0;
+    width: min(34%, 22rem);
+    margin-top: 0;
+  }
+  /* The lead beside it is narrowed with a utility in markup (utilities outrank this layer). */
+}
+
+/* ───────────────────────── Measuring tape (section divider) ───────────────────────── */
+
+.tape {
+  position: relative;
+  overflow: clip;
+  border-block: 1px solid var(--color-line);
+  padding-block: 1.75rem 1.25rem;
+  view-timeline: --tape block;
+}
+
+/* Minor ticks every 12px, major ticks every 120px, along the top edge. */
+.tape::before,
+.tape::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  pointer-events: none;
+}
+
+.tape::before {
+  height: 8px;
+  background: repeating-linear-gradient(90deg, var(--color-line-strong) 0 1px, transparent 1px 12px);
+}
+
+.tape::after {
+  height: 16px;
+  background: repeating-linear-gradient(90deg, var(--color-faint) 0 1px, transparent 1px 120px);
+}
+
+.tape-track {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  width: max-content;
+  padding-left: var(--gutter);
+}
+
+.tape-cell {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.9rem;
+}
+
+.tape-mark::before {
+  content: attr(data-mark);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  color: var(--color-signal);
+}
+
+.tape-word::before {
+  content: attr(data-word);
+  font-size: clamp(1.75rem, 4.4vw, 3.75rem);
+  font-weight: 800;
+  font-stretch: 115%;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #3a3a35;
+}
+
+.tape-word-outline::before {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-faint);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .tape-track {
+      animation: tape-slide linear both;
+      animation-timeline: --tape;
+      animation-range: cover;
+    }
+  }
+}
+
+@keyframes tape-slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-30%);
+  }
+}

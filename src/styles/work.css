@@ -1,0 +1,1277 @@
+/* Styles for work: featured rows, hover preview, architecture flow, earlier work, case studies. Owned by the Work agent. */
+
+/* ═════════════════════════ Work section (home) ═════════════════════════ */
+
+.work-list {
+  margin: clamp(3.5rem, 8vw, 6rem) 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.work-row {
+  position: relative;
+  border-top: 1px solid var(--color-line);
+}
+
+.work-row-body {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2vw, 2rem);
+  row-gap: 1.5rem;
+  padding-block: clamp(2rem, 4.5vw, 3.75rem);
+}
+
+/* Stretched link: the title link's ::after covers the whole row, so the row is one target
+   while the link's accessible name stays the visible title. */
+.work-row-link {
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+
+.work-row-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 4px;
+}
+
+.work-row-link:focus-visible::after {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 4px;
+}
+
+/* Amber hairline that draws across the top edge on hover/focus. */
+.work-row::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: -1px;
+  height: 1px;
+  background: var(--color-signal);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform var(--dur-3) var(--ease-out);
+}
+
+.work-row:has(.work-row-link:hover)::before,
+.work-row:has(.work-row-link:focus-visible)::before {
+  transform: scaleX(1);
+}
+
+.work-row-index {
+  grid-column: 1 / -1;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-faint);
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+.work-row-main {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.work-row-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+
+.work-row-meta,
+.work-row-tagline {
+  margin: 0;
+}
+
+.work-row-heading {
+  margin: 0;
+  font-size: clamp(2.75rem, 6.2vw, 6rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+
+.work-row-title {
+  display: inline-block;
+  font-stretch: 72%;
+  transition:
+    font-stretch 700ms var(--ease-out),
+    color var(--dur-2) var(--ease-out);
+}
+
+.work-row-tagline {
+  max-width: 54ch;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--color-mute);
+}
+
+.work-row-aside {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.work-row-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.work-row-arrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+  font-size: 1.125rem;
+  transition:
+    background-color var(--dur-2) var(--ease-out),
+    border-color var(--dur-2) var(--ease-out),
+    color var(--dur-2) var(--ease-out),
+    transform var(--dur-3) var(--ease-out);
+}
+
+.work-row:has(.work-row-link:hover) .work-row-arrow,
+.work-row:has(.work-row-link:focus-visible) .work-row-arrow {
+  background: var(--color-signal);
+  border-color: var(--color-signal);
+  color: var(--color-ink);
+  transform: translateX(0.25rem);
+}
+
+.work-row:has(.work-row-link:hover) .work-row-index,
+.work-row:has(.work-row-link:focus-visible) .work-row-index {
+  color: var(--color-signal);
+}
+
+@media (min-width: 768px) {
+  .work-row-index {
+    grid-column: 1 / span 1;
+    padding-top: 0.1rem;
+  }
+
+  .work-row-main {
+    grid-column: 2 / span 8;
+  }
+
+  .work-row-title {
+    white-space: nowrap;
+  }
+
+  .work-row-aside {
+    grid-column: 10 / span 3;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .work-row-tags {
+    justify-content: flex-end;
+  }
+}
+
+/* The signature: the title opens up along the width axis. Hover-capable screens only. */
+@media (hover: hover) and (min-width: 768px) {
+  .work-row-link:hover .work-row-title,
+  .work-row-link:focus-visible .work-row-title {
+    font-stretch: 108%;
+  }
+
+  /* The overlay sits on the link, so hovering anywhere on the row counts as hovering the link. */
+}
+
+/* ═════════════════════════ Hover preview ═════════════════════════ */
+
+.preview-panel {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 40;
+  display: none;
+  padding: 1rem 1.125rem 1.125rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 14px;
+  background: var(--color-ink-2, #121210);
+  box-shadow: 0 30px 60px -24px rgb(0 0 0 / 0.7);
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.94;
+  transform-origin: 0 50%;
+  transition:
+    opacity var(--dur-2) var(--ease-out),
+    scale var(--dur-2) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+  .preview-panel {
+    display: grid;
+  }
+}
+
+.preview-panel[data-active="true"] {
+  opacity: 1;
+  scale: 1;
+}
+
+.preview-card {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out);
+}
+
+.preview-card[data-on="true"] {
+  opacity: 1;
+}
+
+.preview-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-line);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ═════════════════════════ Mini flow (decorative step rail) ═════════════════════════ */
+
+.mini-flow {
+  position: relative;
+}
+
+.mini-rail {
+  position: absolute;
+  left: 4px;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  width: 1px;
+  overflow: hidden;
+  background: var(--color-line-strong);
+}
+
+.mini-packet {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 30%;
+  background: linear-gradient(to bottom, transparent, var(--color-signal));
+  animation: mini-travel 2.6s var(--ease-in-out) infinite;
+  animation-play-state: paused;
+}
+
+@keyframes mini-travel {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(340%);
+  }
+}
+
+.mini-steps {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mini-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 9px 1.5rem 1fr;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+
+.mini-dot {
+  position: relative;
+  z-index: 1;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+  background: var(--color-ink-2, #121210);
+}
+
+.mini-step:last-child .mini-dot {
+  border-color: var(--color-signal);
+  background: var(--color-signal);
+}
+
+.mini-index {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--color-faint);
+}
+
+.mini-label {
+  color: var(--color-paper);
+}
+
+/* ═════════════════════════ Architecture flow (interactive tabs) ═════════════════════════ */
+
+.arch {
+  --marker: 14px;
+  margin-top: 1.75rem;
+}
+
+.arch-flow {
+  position: relative;
+}
+
+/* Mobile and tablet: a vertical pipeline. Rows are equal height, so marker centers sit at (i + 0.5) / n. */
+.arch-tabs {
+  display: grid;
+  grid-auto-rows: 1fr;
+}
+
+.arch-node {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--marker) 2rem minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.85rem;
+  min-height: 3.25rem;
+  padding: 0.5rem 0.25rem;
+  border-radius: 8px;
+  color: var(--color-mute);
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+.arch-node:hover,
+.arch-node[data-state="active"] {
+  color: var(--color-paper);
+}
+
+.arch-marker {
+  position: relative;
+  z-index: 1;
+  width: var(--marker);
+  height: var(--marker);
+  /* faint (5.2:1) so the stage boundary meets 3:1 non-text contrast. */
+  border: 1px solid var(--color-faint);
+  border-radius: 999px;
+  background: var(--color-ink);
+  transition:
+    background-color var(--dur-2) var(--ease-out),
+    border-color var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out);
+}
+
+.arch-node:hover .arch-marker {
+  border-color: var(--color-paper);
+}
+
+.arch-node[data-state="done"] .arch-marker {
+  border-color: var(--color-paper);
+  background: var(--color-paper);
+}
+
+.arch-node[data-state="active"] .arch-marker {
+  border-color: var(--color-signal);
+  background: var(--color-signal);
+  box-shadow: 0 0 0 5px rgb(255 174 43 / 0.16);
+}
+
+.arch-index {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-faint);
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+.arch-node[data-state="active"] .arch-index {
+  color: var(--color-signal);
+}
+
+.arch-label {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  font-stretch: 85%;
+  line-height: 1.2;
+}
+
+.arch-track {
+  position: absolute;
+  left: calc(0.25rem + var(--marker) / 2);
+  top: calc(50% / var(--n));
+  width: 1px;
+  height: calc((var(--n) - 1) * 100% / var(--n));
+  background: var(--color-line-strong);
+}
+
+.arch-progress {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: calc(var(--sel) * 100% / (var(--n) - 1));
+  background: var(--color-paper);
+  transition: height var(--dur-3) var(--ease-out);
+}
+
+/* The lane is padded 6px past the track so the packet's dot is never clipped at either end. */
+.arch-lane {
+  position: absolute;
+  left: -4px;
+  top: -6px;
+  width: 9px;
+  height: calc(100% + 12px);
+  overflow: hidden;
+}
+
+.arch-packet {
+  position: absolute;
+  left: 2px;
+  top: 3.5px;
+  width: 5px;
+  height: calc(100% - 12px);
+  /* One pass per selection (the element is re-keyed on each tab change), so nothing loops (WCAG 2.2.2). */
+  animation: arch-travel-y 3.6s var(--ease-in-out) 1 both;
+}
+
+.arch-packet::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--color-signal);
+  box-shadow: 0 0 10px 2px rgb(255 174 43 / 0.55);
+}
+
+@keyframes arch-travel-y {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes arch-travel-x {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+/* Desktop: a horizontal pipeline. Columns have no gap, so marker centers sit at i / n + marker / 2. */
+@media (min-width: 1024px) {
+  .arch-tabs {
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    grid-auto-rows: auto;
+  }
+
+  .arch-node {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--marker) auto auto;
+    align-items: start;
+    row-gap: 0.75rem;
+    min-height: 0;
+    padding: 0 1rem 0.25rem 0;
+  }
+
+  .arch-label {
+    font-size: 0.9375rem;
+  }
+
+  .arch-track {
+    left: calc(var(--marker) / 2);
+    top: calc(var(--marker) / 2);
+    width: calc((var(--n) - 1) * 100% / var(--n));
+    height: 1px;
+  }
+
+  .arch-progress {
+    width: calc(var(--sel) * 100% / (var(--n) - 1));
+    height: 100%;
+    transition: width var(--dur-3) var(--ease-out);
+  }
+
+  .arch-lane {
+    left: -6px;
+    top: -4px;
+    width: calc(100% + 12px);
+    height: 9px;
+  }
+
+  .arch-packet {
+    left: 3.5px;
+    top: 2px;
+    width: calc(100% - 12px);
+    height: 5px;
+    animation-name: arch-travel-x;
+  }
+}
+
+.arch-panel {
+  display: grid;
+  gap: 0.5rem;
+  min-height: 9rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-line);
+}
+
+@media (min-width: 768px) {
+  .arch-panel {
+    grid-template-columns: minmax(7rem, 1fr) 3fr;
+    grid-template-rows: auto 1fr;
+    column-gap: 2rem;
+    min-height: 7.5rem;
+  }
+
+  .arch-panel-meta {
+    grid-row: 1 / span 2;
+  }
+}
+
+.arch-panel-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+
+.arch-panel-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-stretch: 80%;
+  line-height: 1.1;
+  animation: arch-swap var(--dur-2) var(--ease-out) both;
+}
+
+.arch-panel-detail {
+  max-width: 60ch;
+  color: var(--color-mute);
+  animation: arch-swap var(--dur-2) var(--ease-out) 60ms both;
+}
+
+@keyframes arch-swap {
+  from {
+    opacity: 0;
+    transform: translateY(0.4rem);
+  }
+}
+
+/* The hover preview loops only while it is the card being shown. */
+.preview-panel[data-active="true"] .preview-card[data-on="true"] .mini-packet {
+  animation-play-state: running;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch-packet,
+  .mini-packet {
+    display: none;
+  }
+}
+
+/* ═════════════════════════ Earlier work (accordion) ═════════════════════════ */
+
+.earlier {
+  margin-top: clamp(5rem, 10vw, 8rem);
+  row-gap: 1.5rem;
+}
+
+.earlier-intro {
+  max-width: 56ch;
+  margin-bottom: 2rem;
+  color: var(--color-mute);
+}
+
+.earlier-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.earlier-item {
+  border-top: 1px solid var(--color-line);
+}
+
+.earlier-heading {
+  margin: 0;
+  font: inherit;
+}
+
+.earlier-button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "title toggle"
+    "meta toggle"
+    "status toggle";
+  align-items: center;
+  gap: 0.4rem 1.5rem;
+  width: 100%;
+  padding-block: 1.5rem;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.earlier-title {
+  grid-area: title;
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  font-weight: 700;
+  font-stretch: 78%;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  transition: font-stretch 600ms var(--ease-out);
+}
+
+.earlier-meta {
+  grid-area: meta;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+
+.earlier-status {
+  grid-area: status;
+  justify-self: start;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1;
+  color: var(--color-mute);
+}
+
+.earlier-toggle {
+  grid-area: toggle;
+  position: relative;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+  transition:
+    border-color var(--dur-2) var(--ease-out),
+    background-color var(--dur-2) var(--ease-out);
+}
+
+.earlier-toggle::before,
+.earlier-toggle::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 1px;
+  margin: -0.5px 0 0 -6px;
+  background: currentColor;
+  transition: transform var(--dur-3) var(--ease-out);
+}
+
+.earlier-toggle::after {
+  transform: rotate(90deg);
+}
+
+.earlier-item[data-open="true"] .earlier-toggle {
+  border-color: var(--color-signal);
+  background: var(--color-signal);
+  color: var(--color-ink);
+}
+
+.earlier-item[data-open="true"] .earlier-toggle::after {
+  transform: rotate(0deg);
+}
+
+/* Without JS every panel is open and the toggle can't act, so don't show it. */
+html:not(.js) .earlier-toggle {
+  display: none;
+}
+
+.earlier-button:hover .earlier-toggle {
+  border-color: var(--color-paper);
+}
+
+@media (hover: hover) {
+  .earlier-button:hover .earlier-title {
+    font-stretch: 92%;
+  }
+}
+
+@media (min-width: 768px) {
+  .earlier-button {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto auto;
+    grid-template-areas: "title meta status toggle";
+  }
+}
+
+/* Open by default so the content is visible and reachable without JS. Panels collapse from first
+   paint while JS runs (html.js is set before paint), so hydration never shifts the layout (WebKit
+   has no scroll anchoring, so a late collapse would throw off /#skills and /#contact landings).
+   Collapsed content is visibility:hidden as well as transparent, which also removes it from the tab
+   order and the accessibility tree before the Disclosure hydrates and adds `inert`. */
+.earlier-panel {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--dur-3) var(--ease-out);
+}
+
+html.js .earlier-item:not([data-open="true"]) .earlier-panel {
+  grid-template-rows: 0fr;
+}
+
+/* Padded so focus rings inside aren't clipped by the collapsing overflow. */
+.earlier-panel-inner {
+  min-height: 0;
+  margin-inline: -6px;
+  padding-inline: 6px;
+  overflow: hidden;
+}
+
+.earlier-body {
+  display: grid;
+  gap: 1.75rem;
+  padding-bottom: 2.5rem;
+  /* Opening: visible at once, then fade in. */
+  transition:
+    opacity var(--dur-2) var(--ease-out) 120ms,
+    visibility 0s linear 0s;
+}
+
+html.js .earlier-item:not([data-open="true"]) .earlier-body {
+  opacity: 0;
+  visibility: hidden;
+  /* Closing: fade out, then hide. */
+  transition:
+    opacity var(--dur-2) var(--ease-out) 0ms,
+    visibility 0s linear var(--dur-2);
+}
+
+.earlier-summary {
+  max-width: 62ch;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.earlier-facts {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+}
+
+.earlier-facts > div {
+  display: grid;
+  gap: 0.35rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.earlier-facts dt {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+
+.earlier-facts dd {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--color-mute);
+}
+
+@media (min-width: 768px) {
+  .earlier-facts > div {
+    grid-template-columns: 8rem minmax(0, 1fr);
+    column-gap: 1.5rem;
+  }
+}
+
+/* ═════════════════════════ Case study ═════════════════════════ */
+
+.case-hero {
+  padding-top: calc(var(--header-h) + clamp(3rem, 9vw, 8rem));
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.case-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-block: 0.5rem;
+  color: var(--color-mute);
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+.case-back span {
+  transition: transform var(--dur-2) var(--ease-out);
+}
+
+.case-back:hover {
+  color: var(--color-paper);
+}
+
+.case-back:hover span {
+  transform: translateX(-0.25rem);
+}
+
+.case-title {
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 1.25rem;
+  font-size: clamp(3.5rem, 11vw, 10rem);
+  font-weight: 800;
+  font-stretch: 70%;
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+  overflow-wrap: break-word;
+}
+
+.case-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: clamp(3rem, 6vw, 5rem) 0 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.case-meta > div {
+  padding: 1.25rem 1rem 1.25rem 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.case-meta-stack {
+  grid-column: 1 / -1;
+}
+
+.case-meta dt {
+  margin-bottom: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+
+.case-meta dd {
+  margin: 0;
+}
+
+@media (min-width: 1024px) {
+  .case-meta {
+    grid-template-columns: 1fr 1fr 1fr 2.2fr;
+  }
+
+  .case-meta-stack {
+    grid-column: auto;
+  }
+}
+
+.case-content {
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.case-summary {
+  padding-block: clamp(2rem, 5vw, 4rem) clamp(3.5rem, 7vw, 6rem);
+  font-size: clamp(1.375rem, 2.2vw, 2rem);
+  font-weight: 450;
+  font-stretch: 92%;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  max-width: 40ch;
+}
+
+.case-section {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+  border-top: 1px solid var(--color-line);
+}
+
+.case-h2 {
+  margin-bottom: 1.75rem;
+  font-size: clamp(1.875rem, 3.6vw, 3rem);
+  font-weight: 700;
+  font-stretch: 78%;
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+
+.case-body {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.case-body > p {
+  max-width: 68ch;
+}
+
+.case-lead-para {
+  font-size: 1.25rem;
+  line-height: 1.55;
+}
+
+.case-steps {
+  display: grid;
+  gap: 1.75rem 2.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-steps li {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.case-steps p {
+  color: var(--color-mute);
+}
+
+.case-step-index {
+  padding-top: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-signal);
+}
+
+@media (min-width: 1024px) {
+  .case-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.case-list {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-list li {
+  position: relative;
+  max-width: 68ch;
+  padding-left: 1.75rem;
+}
+
+.case-list li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--font-mono);
+  color: var(--color-signal);
+}
+
+.specimen {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 16px;
+  background-color: var(--color-ink-2, #121210);
+  background-image:
+    linear-gradient(var(--color-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: -1px -1px;
+}
+
+.specimen-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.25rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px dashed var(--color-line-strong);
+  background: var(--color-ink-2, #121210);
+}
+
+.specimen-title {
+  font-weight: 600;
+  font-stretch: 90%;
+}
+
+.specimen-body {
+  display: grid;
+  gap: 1rem;
+  margin: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 10px;
+  background: rgb(12 12 11 / 0.92);
+  color: var(--color-mute);
+}
+
+.specimen-body p {
+  max-width: 64ch;
+}
+
+@media (max-width: 479.98px) {
+  .specimen-head {
+    padding: 0.875rem 1rem;
+  }
+
+  .specimen-body {
+    margin: 0.75rem;
+    padding: 1rem;
+  }
+}
+
+.specimen-body p:first-child {
+  color: var(--color-paper);
+}
+
+.specimen-body p:last-child {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--color-signal);
+}
+
+.case-outcome {
+  display: grid;
+  gap: 1rem;
+  padding-left: 1.5rem;
+  border-left: 2px solid var(--color-signal);
+}
+
+.case-outcome p {
+  max-width: 60ch;
+  font-size: 1.1875rem;
+  line-height: 1.55;
+}
+
+.ledger {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-line);
+}
+
+.ledger-row {
+  display: grid;
+  gap: 0.5rem 1.5rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.ledger-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-self: start;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ledger-kind::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-pass, #6ee7a8);
+}
+
+.ledger-note {
+  color: var(--color-mute);
+}
+
+@media (min-width: 768px) {
+  .ledger-row {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+/* ─── Next case study ─── */
+
+.next-case {
+  border-top: 1px solid var(--color-line);
+}
+
+.next-case-body {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  padding-block: clamp(4rem, 10vw, 8rem);
+}
+
+.next-case-link {
+  justify-self: start;
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+
+/* Stretched link: covers the whole block, so it stays one large target. */
+.next-case-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.next-case-link:focus-visible::after {
+  outline: 2px solid var(--color-signal);
+  outline-offset: -6px;
+}
+
+.next-case-title {
+  display: block;
+  font-size: clamp(3rem, 10vw, 9rem);
+  font-weight: 800;
+  font-stretch: 70%;
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+  transition: font-stretch 800ms var(--ease-out);
+}
+
+.next-case-tagline {
+  max-width: 52ch;
+  color: var(--color-mute);
+}
+
+.next-case-arrow {
+  display: grid;
+  place-items: center;
+  width: clamp(3.5rem, 6vw, 5rem);
+  aspect-ratio: 1;
+  margin-top: 1rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+  font-size: 1.5rem;
+  transition:
+    background-color var(--dur-2) var(--ease-out),
+    border-color var(--dur-2) var(--ease-out),
+    color var(--dur-2) var(--ease-out),
+    transform var(--dur-3) var(--ease-out);
+}
+
+.next-case-body:has(.next-case-link:hover) .next-case-arrow,
+.next-case-body:has(.next-case-link:focus-visible) .next-case-arrow {
+  border-color: var(--color-signal);
+  background: var(--color-signal);
+  color: var(--color-ink);
+  transform: translateX(0.35rem);
+}
+
+@media (hover: hover) {
+  .next-case-link:hover .next-case-title {
+    font-stretch: 100%;
+  }
+}
+
+@media (min-width: 768px) {
+  .next-case-arrow {
+    position: absolute;
+    right: var(--gutter);
+    bottom: clamp(4rem, 10vw, 8rem);
+    margin: 0;
+  }
+
+  .next-case-tagline {
+    padding-right: 7rem;
+  }
+}
+
+/* ─── View transitions for case-study content ─── */
+
+::view-transition-new(.case-enter) {
+  animation: case-enter 520ms var(--ease-out) both;
+}
+
+::view-transition-old(.case-exit) {
+  animation: case-exit 220ms var(--ease-in-out) both;
+}
+
+@keyframes case-enter {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes case-exit {
+  to {
+    opacity: 0;
+  }
+}
+
+/* ───────────────────────── Architecture without JavaScript ───────────────────────── */
+
+/* The interactive tabs need JS; without it (or if hydration fails and the failsafe drops
+   html.js) every stage is listed in full instead. */
+.arch-static {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.arch-static li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  column-gap: 1rem;
+  row-gap: 0.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.arch-static .arch-panel-title,
+.arch-static .arch-panel-detail {
+  grid-column: 2;
+}
+
+html.js .arch-static {
+  display: none;
+}
+
+html:not(.js) .arch-flow,
+html:not(.js) .arch-panel {
+  display: none;
+}

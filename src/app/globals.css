@@ -1,0 +1,526 @@
+@import "tailwindcss";
+/* Area stylesheets sit in the components layer, so Tailwind utilities in markup always win over them. */
+@import "../styles/hero.css" layer(components);
+@import "../styles/work.css" layer(components);
+@import "../styles/sections.css" layer(components);
+@import "../styles/contact.css" layer(components);
+@import "../styles/objects.css" layer(components);
+
+/* ───────────────────────── Design tokens (see docs/DESIGN.md) ───────────────────────── */
+
+@theme static {
+  --color-ink: #0c0c0b;
+  --color-ink-2: #121210;
+  --color-ink-3: #1a1a17;
+  --color-line: #2a2a26;
+  --color-line-strong: #3d3d37;
+  --color-paper: #edece6;
+  --color-mute: #a09f97;
+  --color-faint: #85847c;
+  --color-signal: #ffae2b;
+  --color-pass: #6ee7a8;
+  --color-fail: #ff6b5b;
+}
+
+@theme inline {
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: dark;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  /* Damped spring (stiffness ~170, damping ~14) sampled into linear(). */
+  --ease-spring: linear(
+    0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017 19.4%, 1.067, 1.099 24.3%,
+    1.108 26%, 1.1, 1.077 30.6%, 1.006 38.4%, 0.987 41.6%, 0.977 45.2%, 0.978 49.6%, 1.001 63.7%,
+    1.004 72.6%, 1
+  );
+  --dur-1: 150ms;
+  --dur-2: 300ms;
+  --dur-3: 700ms;
+  --dur-4: 1100ms;
+
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --header-h: 4.25rem;
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    min-height: 100dvh;
+    background: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    font-kerning: normal;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  * {
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+}
+
+/* ───────────────────────── Typography utilities ───────────────────────── */
+
+@utility container-page {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+@utility grid-page {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2vw, 2rem);
+}
+
+@utility text-display {
+  font-size: clamp(3.25rem, 10.5vw, 10.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+  font-stretch: 68%;
+}
+
+@utility text-h2 {
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  font-stretch: 72%;
+}
+
+@utility text-h3 {
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  font-weight: 650;
+  font-stretch: 85%;
+}
+
+@utility text-lead {
+  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+  line-height: 1.5;
+}
+
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@utility data-mono {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Vertical rhythm shared by every home section and case-study chapter group. */
+@utility section-pad {
+  padding-block: clamp(5rem, 10vw, 9rem);
+}
+
+@utility measure {
+  max-width: 68ch;
+}
+
+/* ───────────────────────── Buttons and links ───────────────────────── */
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-2) var(--ease-out),
+    color var(--dur-2) var(--ease-out),
+    border-color var(--dur-2) var(--ease-out),
+    transform var(--dur-1) var(--ease-out);
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+@utility btn-primary {
+  background: var(--color-signal);
+  color: var(--color-ink);
+
+  &:hover {
+    background: var(--color-paper);
+  }
+}
+
+@utility btn-ghost {
+  border: 1px solid var(--color-line-strong);
+  color: var(--color-paper);
+
+  &:hover {
+    border-color: var(--color-paper);
+    background: var(--color-ink-3);
+  }
+}
+
+/* Underline that draws in from the left. */
+@utility link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size var(--dur-2) var(--ease-out);
+
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* ───────────────────────── Keyframes ───────────────────────── */
+
+/* Hero entrance runs on load from CSS alone, so the LCP text never waits on JS. */
+@keyframes rise {
+  from {
+    transform: translate3d(0, 105%, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes progress-grow {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes rise-item {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.25rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@layer components {
+  /* ───────────────────────── Motion system ───────────────────────── */
+
+  /*
+   * Scroll reveals. Elements marked [data-reveal] are hidden only when JS is
+   * running (html.js), and RevealObserver adds .is-in when they enter view.
+   * Variants: data-reveal="up" (default) | "fade" | "mask" (for .line > span children).
+   * Stagger children with style="--i: n".
+   */
+  html.js [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 1.5rem, 0);
+    transition:
+      opacity var(--dur-3) var(--ease-out),
+      transform var(--dur-3) var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 70ms);
+  }
+
+  html.js [data-reveal="fade"] {
+    transform: none;
+  }
+
+  html.js [data-reveal="mask"] {
+    opacity: 1;
+    transform: none;
+  }
+
+  html.js [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Line mask: wrap each line as <span class="line"><span>text</span></span>. */
+  .line {
+    display: block;
+    overflow: clip;
+    overflow-clip-margin: 0.12em;
+    padding-bottom: 0.04em;
+  }
+
+  .line > span {
+    display: block;
+  }
+
+  html.js [data-reveal="mask"] .line > span {
+    transform: translate3d(0, 105%, 0);
+    transition: transform var(--dur-4) var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+
+  html.js [data-reveal="mask"].is-in .line > span {
+    transform: none;
+  }
+
+  .enter-rise > span {
+    animation: rise var(--dur-4) var(--ease-out) both;
+    animation-delay: calc(120ms + var(--i, 0) * 110ms);
+  }
+
+  .enter-fade {
+    animation: fade-in var(--dur-3) var(--ease-out) both;
+    animation-delay: calc(500ms + var(--i, 0) * 90ms);
+  }
+
+  /* View transitions: a quick crossfade, plus morphs for named shared elements. */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 380ms;
+    animation-timing-function: var(--ease-in-out);
+  }
+
+  ::view-transition-group(.morph) {
+    animation-duration: 520ms;
+    animation-timing-function: var(--ease-out);
+  }
+
+  /* ───────────────────────── Chrome: header, menu, cursor, footer ───────────────────────── */
+
+  .site-header {
+    border-bottom: 1px solid transparent;
+    transition:
+      transform 500ms var(--ease-out),
+      background-color var(--dur-2) var(--ease-out),
+      border-color var(--dur-2) var(--ease-out);
+  }
+
+  .site-header[data-hidden="true"] {
+    transform: translate3d(0, -100%, 0);
+  }
+
+  /* A focused control inside the header must never be off-screen (WCAG 2.4.11). */
+  .site-header:focus-within {
+    transform: none;
+  }
+
+  .site-header[data-scrolled="true"] {
+    background: rgb(12 12 11 / 0.86);
+    border-bottom-color: var(--color-line);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  /* Reading progress along the bottom edge of the header (decorative, CSS-only). */
+  .scroll-progress {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    height: 1px;
+    width: 100%;
+    background: var(--color-signal);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      animation: progress-grow linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  .site-menu::backdrop {
+    background: var(--color-ink);
+  }
+
+  /* The page behind the open menu must not scroll. */
+  html:has(.site-menu[open]) {
+    overflow: hidden;
+  }
+
+  .site-menu[open] {
+    animation: fade-in var(--dur-2) var(--ease-out);
+  }
+
+  .site-menu[open] .site-menu-item {
+    animation: rise-item var(--dur-3) var(--ease-out) both;
+    animation-delay: calc(80ms + var(--i, 0) * 60ms);
+  }
+
+  .cursor-ring {
+    --size: 2.25rem;
+    width: 0;
+    height: 0;
+    opacity: 0;
+    transition: opacity var(--dur-2) var(--ease-out);
+  }
+
+  .cursor-ring[data-visible="true"] {
+    opacity: 1;
+  }
+
+  .cursor-ring::before {
+    content: "";
+    position: absolute;
+    left: calc(var(--size) / -2);
+    top: calc(var(--size) / -2);
+    width: var(--size);
+    height: var(--size);
+    border-radius: 999px;
+    border: 1px solid rgb(237 236 230 / 0.45);
+    transition:
+      transform var(--dur-2) var(--ease-out),
+      background-color var(--dur-2) var(--ease-out),
+      border-color var(--dur-2) var(--ease-out);
+  }
+
+  .cursor-ring[data-state="hover"]::before {
+    transform: scale(1.55);
+    border-color: var(--color-signal);
+  }
+
+  .cursor-ring[data-state="label"]::before {
+    transform: scale(2.6);
+    border-color: transparent;
+    background: var(--color-signal);
+  }
+
+  .cursor-label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform: translate(-50%, -50%);
+    color: var(--color-ink);
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: opacity var(--dur-1) var(--ease-out);
+  }
+
+  .cursor-ring[data-state="label"] .cursor-label {
+    opacity: 1;
+    transition-delay: 80ms;
+  }
+
+  /* The wordmark is sized from its container's width, not the viewport's, so the full name always
+     fits on one line. At font-stretch 125% / weight 800 the name renders 10.735× its font size wide
+     (measured); 9.15cqi fills ~98% of the line. tests/e2e checks the fit at several widths. */
+  .footer-wordmark-box {
+    container-type: inline-size;
+  }
+
+  .footer-wordmark {
+    font-size: 8.6vw; /* fallback without container query units */
+    font-size: 9.15cqi;
+    font-stretch: 125%;
+    letter-spacing: -0.04em;
+    margin-inline: -0.04em;
+  }
+
+  /* ───────────────────────── Print ───────────────────────── */
+
+  @media print {
+    html.js [data-reveal],
+    html.js [data-reveal] .line > span {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    .site-header,
+    .cursor-ring {
+      display: none !important;
+    }
+  }
+
+  /* ───────────────────────── Reduced motion ───────────────────────── */
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 1ms !important;
+      animation-delay: 0ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+      transition-delay: 0ms !important;
+    }
+
+    html.js [data-reveal],
+    html.js [data-reveal] .line > span {
+      opacity: 1;
+      transform: none;
+    }
+
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
+  }
+}
