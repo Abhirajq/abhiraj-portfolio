@@ -128,6 +128,17 @@ describe("content integrity", () => {
     expect(roles.filter((r) => r.end === null).length).toBeLessThanOrEqual(1);
   });
 
+  it("states availability consistently when set", () => {
+    const a = profile.availability;
+    if (!a) return;
+    expect(a.from).toMatch(/^\d{4}-(0[1-9]|1[0-2])$/);
+    expect(a.roles.length).toBeGreaterThan(0);
+    expect(a.arrangement.trim()).not.toBe("");
+    // The contact lead names every role area and the arrangement.
+    for (const role of a.roles) expect(sectionCopy.contact.lead).toContain(role);
+    expect(sectionCopy.contact.lead.toLowerCase()).toContain(a.arrangement.toLowerCase());
+  });
+
   it("describes no role as current once every role has ended", () => {
     if (roles.some((r) => r.end === null)) return;
     expect(profile.readout.map((r) => r.label)).not.toContain("Now");

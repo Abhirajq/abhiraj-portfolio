@@ -17,6 +17,8 @@ export default function OpengraphImage() {
         </span>
       </>
     ),
-    footer: `${profile.role} · AI agents, evaluation & training data`,
+    footer: profile.availability
+      ? `${profile.role} · Open to work · AI agents & evaluation`
+      : `${profile.role} · AI agents, evaluation & training data`,
   });
 }

@@ -67,6 +67,11 @@ export function toIsoMonth(date: Date): string {
   return `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, "0")}`;
 }
 
+/** "Available now" once `nowIsoMonth` reaches `fromIsoMonth`; otherwise the short start month ("Dec 2026"). */
+export function availabilityStart(fromIsoMonth: string, nowIsoMonth: string): { now: true } | { now: false; month: string } {
+  return nowIsoMonth >= fromIsoMonth ? { now: true } : { now: false, month: formatMonth(fromIsoMonth) };
+}
+
 /** Duration label for a role. Current roles (end null) are measured to `nowIsoMonth`. */
 export function roleDuration(start: string, end: string | null, nowIsoMonth: string): string {
   const months = monthsInclusive(start, end ?? nowIsoMonth);

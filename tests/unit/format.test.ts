@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  availabilityStart,
   formatDuration,
   formatMonth,
   isMachineDate,
@@ -68,5 +69,14 @@ describe("date formatting", () => {
       ...recognition.flatMap((r) => splitRange(r.date)),
     ];
     for (const d of dates) expect(isMachineDate(d), d).toBe(true);
+  });
+});
+
+describe("availabilityStart", () => {
+  it("shows the start month until it arrives, then 'now'", () => {
+    expect(availabilityStart("2026-12", "2026-11")).toEqual({ now: false, month: "Dec 2026" });
+    expect(availabilityStart("2026-12", "2026-12")).toEqual({ now: true });
+    expect(availabilityStart("2026-12", "2027-03")).toEqual({ now: true });
+    expect(availabilityStart("2027-01", "2026-12")).toEqual({ now: false, month: "Jan 2027" });
   });
 });

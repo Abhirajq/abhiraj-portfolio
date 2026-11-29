@@ -30,6 +30,11 @@ export const profile: Profile = {
     { label: "Focus", value: "Agent environments · evaluation · training data" },
     { label: "Published", value: "Adversarial ML for Security, JSIAR 2025" },
   ],
+  availability: {
+    from: "2026-12",
+    roles: ["AI agents & evaluation", "ML / LLM engineering", "DevOps / MLOps"],
+    arrangement: "Remote, hybrid or on-site",
+  },
 };
 
 export const about: AboutContent = {

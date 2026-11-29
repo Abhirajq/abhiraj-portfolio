@@ -17,6 +17,10 @@ export function numberWord(n: number): string {
 
 const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
 
+/** "a, b and c" */
+const listJoin = (items: string[]) =>
+  items.length < 2 ? (items[0] ?? "") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
+
 export const sectionCopy = {
   about: {
     index: "01",
@@ -53,7 +57,9 @@ export const sectionCopy = {
   contact: {
     index: "06",
     label: "Contact",
-    lead: "Conversations about agent environments, evaluation infrastructure and ML engineering are welcome.",
+    lead: profile.availability
+      ? `I’m open to new roles in ${listJoin(profile.availability.roles)}: ${profile.availability.arrangement.toLowerCase()}. Conversations about agent environments and evaluation infrastructure are welcome too.`
+      : "Conversations about agent environments, evaluation infrastructure and ML engineering are welcome.",
   },
   footer: {
     statement: "Every claim on this site links back to its source.",

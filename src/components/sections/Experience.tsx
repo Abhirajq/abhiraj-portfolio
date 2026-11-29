@@ -1,19 +1,13 @@
 import Link from "next/link";
-import { cacheLife } from "next/cache";
 import type { CSSProperties } from "react";
 import { projects, roles, sectionCopy, timeline } from "@/content";
 import type { Project } from "@/content";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Tag } from "@/components/ui/Tag";
 import { StepList } from "@/components/experience/StepList";
-import { formatMonth, roleDuration, toIsoMonth } from "@/lib/format";
+import { formatMonth, roleDuration } from "@/lib/format";
+import { getCurrentMonth } from "@/lib/current-month";
 
-/** Current month for the running duration of the present role. Cached daily. */
-async function getCurrentMonth() {
-  "use cache";
-  cacheLife("days");
-  return toIsoMonth(new Date());
-}
 
 const vars = (i: number) => ({ "--i": i }) as CSSProperties;
 const copy = sectionCopy.experience;

@@ -18,6 +18,19 @@ test.describe("hero", () => {
     await expect(page.locator("#hero")).toContainText(profile.lead);
   });
 
+  test("open-to-work badge states the start date and leads to contact", async ({ page, issues }) => {
+    test.skip(!profile.availability, "availability is not set");
+    const badge = page.locator("#hero").getByRole("link", { name: /^Open to work/ });
+    await expect(badge).toHaveAttribute("href", "#contact");
+    await expect(badge).toHaveText(/Open to work.*(from [A-Z][a-z]{2} \d{4}|available now)/);
+    await badge.click();
+    await expect(page).toHaveURL(/#contact$/);
+    await expectScrolledTo(page, "#contact");
+    await expect(page.locator("#contact")).toContainText("Availability");
+    await expect(page.locator("#contact")).toContainText(/Open to work( from [A-Z][a-z]{2} \d{4}|, available now)/);
+    expectNoIssues(issues);
+  });
+
   test('"See the work" goes to #work', async ({ page, issues }) => {
     const cta = page.locator("#hero").getByRole("link", { name: "See the work" });
     await expect(cta).toHaveAttribute("href", "#work");

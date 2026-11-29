@@ -49,6 +49,17 @@ export interface Profile {
   contentUpdated: string;
   /** Short facts shown in the hero readout strip. */
   readout: { label: string; value: string }[];
+  /** Job-search status. Set to null to remove every "open to work" mention from the site. */
+  availability: Availability | null;
+}
+
+export interface Availability {
+  /** ISO month the owner can start, e.g. "2026-12". From that month on the site says "available now". */
+  from: string;
+  /** Role areas, in display order. */
+  roles: string[];
+  /** Work arrangement, e.g. "Remote, hybrid or on-site". Never a location. */
+  arrangement: string;
 }
 
 export interface AboutContent {

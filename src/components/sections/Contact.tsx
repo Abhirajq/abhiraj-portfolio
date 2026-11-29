@@ -4,11 +4,15 @@ import { ContactForm } from "@/components/contact/ContactForm";
 import { CopyEmail } from "@/components/contact/CopyEmail";
 import { SmartLink } from "@/components/ui/SmartLink";
 import { SignalScope } from "@/components/objects/SignalScope";
+import { availabilityStart } from "@/lib/format";
+import { getCurrentMonth } from "@/lib/current-month";
 
 const EMAIL_TEXT_ID = "contact-email-address";
 const copy = sectionCopy.contact;
 
-export function Contact() {
+export async function Contact() {
+  const availability = profile.availability;
+  const start = availability ? availabilityStart(availability.from, await getCurrentMonth()) : null;
   const channels = [
     profile.links.linkedin,
     profile.links.github,
@@ -46,6 +50,15 @@ export function Contact() {
         <div className="grid-page mt-[clamp(4rem,8vw,7rem)] gap-y-16">
           <aside aria-label="Direct contact" className="col-span-12 md:col-span-4 lg:col-span-3" data-reveal>
             <dl className="divide-y divide-line border-y border-line">
+              {start && (
+                <div className="py-5">
+                  <dt className="label-mono text-faint">Availability</dt>
+                  <dd className="mt-2 flex items-center gap-2.5 text-[1.0625rem] text-paper">
+                    <span aria-hidden="true" className="status-dot" />
+                    {start.now ? "Open to work, available now" : `Open to work from ${start.month}`}
+                  </dd>
+                </div>
+              )}
               <div className="py-5">
                 <dt className="label-mono text-faint">Email</dt>
                 <dd className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
