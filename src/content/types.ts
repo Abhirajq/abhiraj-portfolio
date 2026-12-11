@@ -3,7 +3,7 @@
  * src/content and is traceable to a source listed in docs/CONTENT_SOURCES.md.
  */
 
-/** Where a claim comes from. Rendered as small "src:" annotations. */
+/** Where a claim comes from. */
 export type SourceKind = "resume" | "repository" | "project-docs" | "linkedin";
 
 export interface ExternalLink {

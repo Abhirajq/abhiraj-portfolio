@@ -11,7 +11,7 @@ function splitStatement(text: string): [string, string] {
   return at === -1 ? [text, ""] : [text.slice(0, at + 1), text.slice(at + 2)];
 }
 
-/** §01 About: narrative, operating principles (each with its source), and core strengths. */
+/** §01 About: narrative, operating principles, and core strengths. */
 export function About() {
   const [claim, evidence] = splitStatement(about.statement);
 
@@ -53,14 +53,7 @@ export function About() {
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h4 className="about-principle-title">{p.title}</h4>
-                <div className="about-principle-body">
-                  <p className="text-mute">{p.body}</p>
-                  <p className="about-principle-src">
-                    <span className="text-signal">src</span>
-                    <span aria-hidden="true">:</span>
-                    <span className="sr-only">Source:</span> {p.source}
-                  </p>
-                </div>
+                <p className="max-w-[60ch] text-mute">{p.body}</p>
               </li>
             ))}
           </ol>
