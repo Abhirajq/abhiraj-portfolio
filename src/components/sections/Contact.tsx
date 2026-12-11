@@ -32,7 +32,7 @@ export async function Contact() {
             <span>{copy.label}</span>
           </p>
           <div className="contact-heading-block col-span-12 md:col-span-9">
-            <h2 id="contact-heading" className="contact-title" data-reveal="mask">
+            <h2 id="contact-heading" tabIndex={-1} className="contact-title" data-reveal="mask">
               <span className="line" style={{ "--i": 0 } as CSSProperties}>
                 <span>
                   Let&rsquo;s <span className="contact-title-wide">talk</span>

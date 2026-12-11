@@ -25,7 +25,7 @@ export function SectionHeader({ index, label, lines, headingId, children, classN
         <span>{label}</span>
       </p>
       <div className="col-span-12 md:col-span-9">
-        <h2 id={headingId} className="text-h2" data-reveal="mask">
+        <h2 id={headingId} tabIndex={-1} className="text-h2" data-reveal="mask">
           {lines.map((line, i) => (
             <span key={line} className="line" style={{ "--i": i } as CSSProperties}>
               <span>{line}</span>

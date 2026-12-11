@@ -8,6 +8,8 @@ import { buildCaseStudyStructuredData, serializeJsonLd } from "@/lib/structured-
 import { ArchitectureFlow } from "@/components/viz/ArchitectureFlow";
 import { ProjectEmblem } from "@/components/objects/ProjectEmblem";
 import { CaseSection } from "@/components/work/CaseSection";
+import { WorkflowFigure } from "@/components/work/WorkflowFigure";
+import { RevealObserver } from "@/components/ui/RevealObserver";
 import { SmartLink } from "@/components/ui/SmartLink";
 import { Tag } from "@/components/ui/Tag";
 
@@ -91,6 +93,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
           </div>
         </div>
 
+        <WorkflowFigure slug={project.slug} />
         <div className="grid-page">
         <dl
           className="case-meta enter-fade col-span-12 md:col-span-9 md:col-start-4"
@@ -254,6 +257,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
           </span>
         </div>
       </nav>
+      <RevealObserver />
     </article>
   );
 }

@@ -869,6 +869,67 @@ html.js .earlier-item:not([data-open="true"]) .earlier-body {
   overflow-wrap: break-word;
 }
 
+.workflow-figure {
+  margin-top: clamp(2rem, 4vw, 4rem);
+  border-block: 1px solid var(--color-line-strong);
+  display: grid;
+  align-items: stretch;
+  background: var(--color-ink-2);
+}
+
+.workflow-figure figcaption {
+  align-self: center;
+  padding: clamp(1.25rem, 3vw, 3rem);
+}
+
+.workflow-figure strong {
+  display: block;
+  font-size: clamp(1.5rem, 2.7vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+
+.workflow-figure figcaption p {
+  margin-top: 0.85rem;
+  max-width: 44ch;
+  color: var(--color-mute);
+}
+
+.workflow-drawing {
+  display: grid;
+  place-items: center;
+  padding: clamp(0.35rem, 2vw, 2rem);
+  border-top: 1px solid var(--color-line);
+  background: radial-gradient(ellipse at center, #ffb2470c, transparent 75%),
+    radial-gradient(circle, #aba38c38 0.8px, transparent 1px) 0 0 / 12px 12px, #10100f;
+}
+
+.workflow-drawing svg {
+  width: min(100%, 38rem);
+  fill: none;
+  stroke: var(--color-mute);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.workflow-drawing text {
+  fill: var(--color-paper);
+  stroke: none;
+  text-anchor: middle;
+  font: 12px var(--font-mono);
+}
+
+.wf-boundary { fill: #151510; stroke-dasharray: 3 4; }
+.wf-panel { fill: #242118; stroke: #c9b68e; }
+.wf-accent { stroke: var(--color-signal); stroke-width: 2; }
+.wf-wire { stroke: #aa895a; }
+
+@media (min-width: 48rem) {
+  .workflow-figure { grid-template-columns: 2fr 3fr; }
+  .workflow-drawing { border-top: 0; border-left: 1px solid var(--color-line); }
+}
+
 .case-meta {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

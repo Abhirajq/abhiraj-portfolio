@@ -29,7 +29,7 @@ export async function Hero() {
             <span className="text-mute">{start.now ? "available now" : `from ${start.month}`}</span>
           </HashLink>
         )}
-        <h1 id="hero-heading" className="hero-heading">
+        <h1 id="hero-heading" tabIndex={-1} className="hero-heading">
           <span className="hero-kicker label-mono enter-fade">
             <span className="text-paper">{profile.name}</span>
             <span aria-hidden="true" className="hero-kicker-rule" />

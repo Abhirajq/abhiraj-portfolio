@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { RevealObserver } from "@/components/ui/RevealObserver";
 
 export const metadata: Metadata = {
   title: "Not found",
@@ -61,6 +62,7 @@ export default function NotFound() {
           See the work
         </Link>
       </div>
+      <RevealObserver />
     </section>
   );
 }

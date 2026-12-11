@@ -8,7 +8,6 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { Cursor } from "@/components/ui/Cursor";
-import { RevealObserver } from "@/components/ui/RevealObserver";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -71,7 +70,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body id="top">
         <SkipLink />
-        <RevealObserver />
         <SiteHeader />
         <main id="main" tabIndex={-1} className="outline-none">
           {children}

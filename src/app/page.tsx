@@ -8,6 +8,7 @@ import { Skills } from "@/components/sections/Skills";
 import { Recognition } from "@/components/sections/Recognition";
 import { Contact } from "@/components/sections/Contact";
 import { MeasureTape } from "@/components/objects/MeasureTape";
+import { RevealObserver } from "@/components/ui/RevealObserver";
 
 // Canonical and og:url live here, not in the root layout, so routes without their own metadata
 // don't declare the home page as canonical. openGraph extends the shared defaults, because a
@@ -28,6 +29,7 @@ export default function HomePage() {
       <Skills />
       <Recognition />
       <Contact />
+      <RevealObserver />
     </>
   );
 }
