@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import { Children, isValidElement, type ReactNode } from "react";
+import { ReadingRail } from "./ReadingRail";
 
 interface Props {
   index: string;
@@ -16,11 +17,23 @@ export function CaseSection({ index, label, title, id, children }: Props) {
         <span className="text-signal">{index}</span> <span aria-hidden="true">—</span> {label}
       </p>
       <div className="col-span-12 md:col-span-9" data-reveal>
-        <h2 id={id} className="case-h2">
+        <h2 id={id} tabIndex={-1} className="case-h2">
           {title}
         </h2>
         <div className="case-body">{children}</div>
       </div>
     </section>
+  );
+}
+
+/** Derive the navigation from the actual chapters, including optional examples. */
+export function CaseChapters({ children }: { children: ReactNode }) {
+  const chapters = Children.toArray(children).filter(child => isValidElement<Props>(child))
+    .map(({ props }) => ({ id: props.id, title: props.title }));
+  return (
+    <div className="case-chapters">
+      <ReadingRail chapters={chapters} />
+      <div className="min-w-0">{children}</div>
+    </div>
   );
 }

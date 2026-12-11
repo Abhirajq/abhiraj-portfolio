@@ -7,7 +7,7 @@ import { pad2 as pad } from "@/lib/media";
 import { buildCaseStudyStructuredData, serializeJsonLd } from "@/lib/structured-data";
 import { ArchitectureFlow } from "@/components/viz/ArchitectureFlow";
 import { ProjectEmblem } from "@/components/objects/ProjectEmblem";
-import { CaseSection } from "@/components/work/CaseSection";
+import { CaseChapters, CaseSection } from "@/components/work/CaseSection";
 import { WorkflowFigure } from "@/components/work/WorkflowFigure";
 import { RevealObserver } from "@/components/ui/RevealObserver";
 import { SmartLink } from "@/components/ui/SmartLink";
@@ -93,7 +93,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
           </div>
         </div>
 
-        <WorkflowFigure slug={project.slug} />
+        <WorkflowFigure key={project.slug} slug={project.slug} />
         <div className="grid-page">
         <dl
           className="case-meta enter-fade col-span-12 md:col-span-9 md:col-start-4"
@@ -139,6 +139,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
             </p>
           </div>
 
+          <CaseChapters>
           <CaseSection index={nextIndex()} label="Problem" title="The problem" id={`${project.slug}-problem`}>
             {project.problem.map((p, i) => (
               <p key={i} className={i === 0 ? "case-lead-para" : undefined}>
@@ -230,6 +231,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
               <p className="text-mute">{sectionCopy.caseStudy.privateSource}</p>
             )}
           </CaseSection>
+          </CaseChapters>
         </div>
       </ViewTransition>
 

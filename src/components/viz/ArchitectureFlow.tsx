@@ -73,10 +73,8 @@ function FullFlow({ steps, label }: { steps: ArchitectureStep[]; label: string }
     <div className="arch" style={{ "--n": count, "--sel": selected } as CSSProperties}>
       <div className="arch-flow">
         <span aria-hidden="true" className="arch-track">
-          <span className="arch-progress" />
-          <span className="arch-lane">
-            {/* Re-keyed per selection so the packet makes one pass each time a stage is chosen. */}
-            <span key={selected} className="arch-packet" />
+          <span className="arch-progress">
+            <span className="arch-packet" />
           </span>
         </span>
         <div
