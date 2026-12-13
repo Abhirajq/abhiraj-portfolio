@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { ProjectSlug } from "@/content/types";
 import { workflowFigures } from "@/content/workflow-figures";
+import { BundleInspector } from "./BundleInspector";
 
 // Drawings share a scale and palette. Their topology follows each project's workflow.
 function RolloutDiagram({ active }: { active: number }) {
@@ -76,7 +77,7 @@ export function WorkflowFigure({ slug }: { slug: ProjectSlug }) {
           {replay ? <RolloutDiagram active={active} /> : slug === "task-triad" ? <MemoryDiagram active={active} /> : <BatchDiagram />}
         </svg>
       </div>
-      {slug !== "agent-eval-harness" && (
+      {slug === "agent-eval-harness" ? <BundleInspector /> : (
         <div className="workflow-controls">
           <div>
             <p className="label-mono text-signal">{replay ? "Illustrative replay · Go release pipeline" : "Agent perspective"}</p>

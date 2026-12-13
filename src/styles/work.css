@@ -884,6 +884,29 @@ html.js .earlier-item:not([data-open="true"]) .earlier-body {
   color: var(--color-signal); border-color: currentColor;
 }
 .workflow-buttons button:disabled { opacity: 0.45; }
+.bundle-inspector { grid-column: 1 / -1; border-top: 1px solid var(--color-line); }
+.bundle-inspector > summary, .bundle-body { padding: 1rem clamp(1rem, 3vw, 3rem); }
+.bundle-inspector summary { cursor: pointer; }
+.bundle-inspector summary::marker { color: var(--color-signal); }
+.bundle-body { border-top: 1px solid var(--color-line); }
+.bundle-body h2 { margin: 0.5rem 0 1rem; font-size: clamp(1.5rem, 3vw, 2.25rem); }
+.bundle-tabs { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.bundle-tabs button { min-height: 44px; padding: 0.45rem 0.65rem; border-bottom: 2px solid transparent; }
+.bundle-tabs [aria-selected="true"] { border-color: var(--color-signal); color: var(--color-signal); }
+.bundle-panel { padding-block: 1rem; border-top: 1px solid var(--color-line); }
+.bundle-values { display: grid; gap: 1rem; margin-top: 1rem; }
+.bundle-values dt, .bundle-criterion dd, .bundle-steps p { color: var(--color-mute); }
+.bundle-panel pre, .bundle-panel code { font-family: var(--font-mono); overflow-wrap: anywhere; white-space: pre-wrap; }
+.bundle-steps summary { padding-block: 0.7rem; }
+.bundle-steps p, .bundle-criterion dd { max-width: 64ch; }
+.bundle-steps pre, .bundle-criterion + .bundle-criterion { margin-top: 0.65rem; }
+.bundle-checks { width: 100%; max-width: 44rem; text-align: left; }
+.bundle-checks caption { text-align: left; margin-bottom: 0.75rem; }
+.bundle-checks :is(td, th) { border-bottom: 1px solid var(--color-line); padding: 0.6rem 0.4rem; }
+html:not(.js) .bundle-interactive { display: none; }
+@media (min-width: 48rem) {
+  .bundle-values { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 html:not(.js) .workflow-controls { display: none; }
 
 .reading-rail { align-self: start; }

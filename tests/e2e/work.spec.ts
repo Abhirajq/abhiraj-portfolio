@@ -153,7 +153,7 @@ for (const p of featuredProjects) {
         await tabs.nth(i).click();
         await expect(tabs.nth(i)).toHaveAttribute("aria-selected", "true");
         await expect(tabs.nth(i)).toHaveAttribute("tabindex", "0");
-        await expect(page.locator("[role=tab][aria-selected=true]")).toHaveCount(1);
+        await expect(tablist.getByRole("tab", { selected: true })).toHaveCount(1);
         await expect(panel).toContainText(p.architecture[i].label);
         await expect(panel).toContainText(p.architecture[i].detail);
         await expect(panel).toContainText(`Stage ${String(i + 1).padStart(2, "0")}`);
